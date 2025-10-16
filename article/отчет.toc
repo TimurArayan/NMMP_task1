@@ -1,0 +1,20 @@
+\babel@toc {russian}{}\relax 
+\contentsline {section}{\numberline {1}\centering УРАВНЕНИЯ ПЕРЕНОСА. ПОСТАНОВКА ЗАДАЧИ}{3}{}%
+\contentsline {section}{\numberline {2}\centering ЯВНЫЕ РАЗНОСТНЫЕ СХЕМЫ УРАВНЕНИЙ ПЕРЕНОСА}{5}{}%
+\contentsline {subsection}{\numberline {2.1}Схема бегущего счета типа «уголок» при $a=const > 0$}{5}{}%
+\contentsline {subsubsection}{\numberline {2.1.1} Описание разностной схемы против потока}{5}{}%
+\contentsline {subsubsection}{\numberline {2.1.2}Сравнение точного и приближённого решений для схемы против потока}{7}{}%
+\contentsline {subsubsection}{\numberline {2.1.3}Описание разностной схемы по потоку}{8}{}%
+\contentsline {subsubsection}{\numberline {2.1.4}Сравнение точного и приближённого решений для схемы по потоку}{10}{}%
+\contentsline {subsection}{\numberline {2.2}Схема бегущего счета типа «уголок» при $a=const < 0$}{11}{}%
+\contentsline {subsubsection}{\numberline {2.2.1}Описание разностной схемы против потока}{11}{}%
+\contentsline {subsubsection}{\numberline {2.2.2}Сравнение точного и приближённого решений}{13}{}%
+\contentsline {subsection}{\numberline {2.3}Схема бегущего счёта типа «уголок» для знакопеременной скорости}{14}{}%
+\contentsline {subsubsection}{\numberline {2.3.1}Построение разностной схемы против потока}{14}{}%
+\contentsline {subsubsection}{\numberline {2.3.2}Сравнение приближённых решений против потока}{15}{}%
+\contentsline {section}{\numberline {3}\centering ИССЛЕДОВАНИЕ СХОДИМОСТИ И УСТОЙЧИВОСТИ РАЗНОСТНЫХ СХЕМ}{17}{}%
+\contentsline {subsection}{\numberline {3.1}Явная схема при $a=const>0$}{17}{}%
+\contentsline {subsection}{\numberline {3.2}Явная схема при $a=const>0$}{19}{}%
+\contentsline {subsection}{\numberline {3.3}Явная схема для знакопеременной скорости}{20}{}%
+\contentsline {subsection}{\numberline {3.4}Исследование устойчивости при малых возмущениях начальных данных}{21}{}%
+\contentsline {section}{СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ}{23}{}%

@@ -1,0 +1,1052 @@
+\documentclass[a4paper,14pt]{extarticle} % можно использовать кегель 8-12, 14, 17 и 20 пунктов
+\usepackage[russian]{babel} % задаёт русский как основной язык текста
+\usepackage[T2A]{fontenc} % задаёт кириллическую кодировку шрифта
+\usepackage{cmap} % обеспечивает нормальное копирование и поиск русского текста в pdf 
+\usepackage[utf8]{inputenc} % определяет юникодную кодировку самого .tex-файла
+\usepackage{titlesec}
+\usepackage{geometry} % задаёт поля 
+\geometry{left=3cm} % левое — 3 см
+\geometry{right= 1cm} % правое — 1,5 см
+\geometry{top=2cm} % верхнее — 2 см
+\geometry{bottom=2cm} % нижнее — 2 см
+\usepackage{tocloft}  % Для настройки оглавления
+\usepackage{graphicx}
+\usepackage{subcaption}
+\captionsetup[figure]{skip=5pt}
+\captionsetup[subfigure]{skip=3pt}
+\usepackage{float}
+% Форматировка заглавий
+\titleformat*{\section}{\fontsize{14}{14}} \titlespacing*{\section}{0pt}{0pt}{0pt} % Отступы: слева, сверху, снизу
+\titleformat*{\subsection}{\fontsize{14}{14}} \titlespacing*{\subsection}{0pt}{8pt}{0pt}
+\titleformat*{\subsubsection}{\fontsize{14}{14}}
+\usepackage{multirow}
+\usepackage{chngcntr} % Для привязки счетчиков к секциям
+
+
+% Настройка отображения subsubsection в оглавлении
+
+
+% Привязываем счетчик figure к section
+%\counterwithin{figure}{subsection}
+
+% Настройка оглавления\
+\renewcommand{\cfttoctitlefont}{\normalfont\fontsize{14}{14}\selectfont\centering}%
+\addto\captionsrussian{\renewcommand{\contentsname}{СОДЕРЖАНИЕ}}
+\renewcommand{\cftbeforetoctitleskip}{6pt}   % отступ перед заголовком (уменьшить по желанию)
+\renewcommand{\cftaftertoctitleskip}{0pt}   % отступ после заголовка (уменьшить по желанию)
+% Настройки пунктов оглавления (оставляем как есть)
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsecfont}{\normalfont}
+\renewcommand{\cftsubsecfont}{\normalfont}
+\renewcommand{\cftsecpagefont}{\normalfont}
+\setlength{\cftbeforesecskip}{6pt}
+\setlength{\cftbeforesubsecskip}{4pt}
+
+
+%\usepackage{hyperref}
+
+\usepackage{placeins}
+
+\usepackage{setspace}
+\onehalfspacing % задаёт «полуторный» межстрочный интервал 
+\usepackage{indentfirst} % автоматически добавляет отступ в каждый новый абзац
+\usepackage{enumitem} % настраивает работу со списками:
+\usepackage{amsmath}
+\usepackage{amssymb}
+\setlist{nolistsep} %  ... убирает дополнительный отступы между элементами списка
+
+\usepackage{amsthm}
+\newcommand {\R}{\mathbb{R}}
+\numberwithin{equation}{section}
+% Теорема - жирный заголовок, курсивное тело
+\theoremstyle{plain}
+\newtheorem{theorem}{Теорема}[section] 
+\newtheorem{lemma}[theorem]{Лемма}
+\newtheorem{corollary}[theorem]{Следствие}
+
+% Определения - прямой шрифт
+\theoremstyle{definition}
+\newtheorem{definition}{Определение}[section]
+\newtheorem{example}{Пример}[section]
+
+% Утверждение - как теорема, но без курсива
+\theoremstyle{plain}
+\newtheorem{proposition}{Утверждение}  % С нумерацией
+\newtheorem*{proposition*}{Утверждение}  % Без нумерации
+
+% Листинг и его настройка
+\usepackage{listings}
+\usepackage{xcolor}
+\lstset{
+	captionpos=b,
+	title=\lstname\ ---,
+	language=Python,
+	basicstyle=\ttfamily\small,
+	commentstyle=\color{gray}\ttfamily,
+	stringstyle=\color{gray}\ttfamily,
+	keywordstyle=\color{blue}\ttfamily,
+	showstringspaces=false,
+	breaklines=true,
+	frame=single,
+	inputencoding=utf8,
+	extendedchars=true,
+	literate=
+	{а}{{\cyra}}1 {б}{{\cyrb}}1 {в}{{\cyrv}}1 {г}{{\cyrg}}1 {д}{{\cyrd}}1
+	{е}{{\cyre}}1 {ё}{{\cyryo}}1 {ж}{{\cyrzh}}1 {з}{{\cyrz}}1 {и}{{\cyri}}1
+	{й}{{\cyrishrt}}1 {к}{{\cyrk}}1 {л}{{\cyrl}}1 {м}{{\cyrm}}1 {н}{{\cyrn}}1
+	{о}{{\cyro}}1 {п}{{\cyrp}}1 {р}{{\cyrr}}1 {с}{{\cyrs}}1 {т}{{\cyrt}}1
+	{у}{{\cyru}}1 {ф}{{\cyrf}}1 {х}{{\cyrh}}1 {ц}{{\cyrc}}1 {ч}{{\cyrch}}1
+	{ш}{{\cyrsh}}1 {щ}{{\cyrshch}}1 {ъ}{{\cyrhrdsn}}1 {ы}{{\cyrery}}1
+	{ь}{{\cyrsftsn}}1 {э}{{\cyrerev}}1 {ю}{{\cyryu}}1 {я}{{\cyrya}}1
+	{А}{{\CYRA}}1 {Б}{{\CYRB}}1 {В}{{\CYRV}}1 {Г}{{\CYRG}}1 {Д}{{\CYRD}}1
+	{Е}{{\CYRE}}1 {Ё}{{\CYRYO}}1 {Ж}{{\CYRZH}}1 {З}{{\CYRZ}}1 {И}{{\CYRI}}1
+	{Й}{{\CYRISHRT}}1 {К}{{\CYRK}}1 {Л}{{\CYRL}}1 {М}{{\CYRM}}1 {Н}{{\CYRN}}1
+	{О}{{\CYRO}}1 {П}{{\CYRP}}1 {Р}{{\CYRR}}1 {С}{{\CYRS}}1 {Т}{{\CYRT}}1
+	{У}{{\CYRU}}1 {Ф}{{\CYRF}}1 {Х}{{\CYRH}}1 {Ц}{{\CYRC}}1 {Ч}{{\CYRCH}}1
+	{Ш}{{\CYRSH}}1 {Щ}{{\CYRSHCH}}1 {Ъ}{{\CYRHRDSN}}1 {Ы}{{\CYRERY}}1
+	{Ь}{{\CYRSFTSN}}1 {Э}{{\CYREREV}}1 {Ю}{{\CYRYU}}1 {Я}{{\CYRYA}}1
+	{λ}{{$\lambda$}}1 {Δ}{{$\Delta$}}1 {β}{{$\beta$}}1
+}
+
+
+\begin{document}
+	s56433456
+	\newpage
+	
+	\tableofcontents
+	\newpage
+	
+	\section{\centering УРАВНЕНИЯ ПЕРЕНОСА. ПОСТАНОВКА ЗАДАЧИ}
+
+	
+	Линейное уравнение переноса, возникающее в задачах теплопроводности,
+	фильтрации, диффузии и~т.\,д., имеет вид
+	\begin{equation}
+		\frac{\partial U}{\partial t} + a(x,t)\frac{\partial U}{\partial x}
+		= - f(x,t), \quad x = (x_1, \ldots, x_n), 
+		\label{eq:1.1}
+	\end{equation}
+	где \( a(x,t) \) — скорость переноса.
+	
+	Рассмотрим две задачи переноса, отличающиеся направлением скорости~\(a\):
+	
+	\subsection*{a = const > 0,\; f = 0:}
+	\begin{equation}
+		\frac{\partial U}{\partial t} + a \frac{\partial U}{\partial x} = 0,
+		\quad 0 < x < X,\; t > 0,
+		\label{eq:1.2}
+	\end{equation}
+	Начальные условия:
+	\begin{equation}
+		U(x,0) = U^0(x), \quad 0 \le x \le X,
+		\label{eq:1.3}
+	\end{equation}
+	Граничные условия:
+	\begin{equation}
+		U(0,t) = \mu(t), \quad 0 \le t \le T,
+		\label{eq:1.4}
+	\end{equation}
+	\begin{equation}
+		U^0(0) = \mu(0).
+		\label{eq:1.5}
+	\end{equation}
+	
+	\subsection*{a = const < 0,\; f = 0:}
+	\begin{equation}
+		\frac{\partial U}{\partial t} + a \frac{\partial U}{\partial x} = 0,
+		\quad 0 < x < X,\; t > 0,
+		\label{eq:1.6}
+	\end{equation}
+	Начальные условия:
+	\begin{equation}
+		U(x,0) = U^0(x), \quad 0 \le x \le X,
+		\label{eq:1.7}
+	\end{equation}
+	Граничные условия:
+	\begin{equation}
+		U(X,t) = \mu(t), \quad 0 \le t \le T,
+		\label{eq:1.8}
+	\end{equation}
+	\begin{equation}
+		U^0(X) = \mu(0).
+		\label{eq:1.9}
+	\end{equation}
+	
+	В работе рассматривается численное исследование задачи~(\ref{eq:1.1})
+	при следующих исходных данных:
+	
+	\begin{table}[H]
+		\centering
+		\begin{tabular}{|c|c|c|c|c|}
+			\hline
+			Вариант & \({U^0(x)}\) & \({X}\) &
+			\(\mu(t)\) & \(a(x,t)\) \\ \hline
+			1 & 0 & 10 & $exp(-t/20)\cdot|sin(t)|$ & $1$ \\ \hline
+		\end{tabular}
+		\caption{Исходные значения параметров для варианта 1}
+		
+	\end{table}
+	
+	Уравнения~(\ref{eq:1.2})–(\ref{eq:1.9}) с соответствующими начальными
+	и граничными условиями решаются с помощью различных разностных схем с
+	применением численных методов.
+	
+	\begin{enumerate}
+		\item Явные разностные схемы.
+		\item Неявные разностные схемы.
+	\end{enumerate}
+	
+	При исследовании сходимости и устойчивости схем используется точное
+	общее решение задачи~(\ref{eq:1.2})–(\ref{eq:1.9}), которое имеет вид:
+	для \(a>0\) на отрезке \(0 < x < X\):
+	\begin{equation}
+		U(x,t) =
+		\begin{cases}
+			U^0(x - a t), & x \ge a t,\\[3pt]
+			\mu(t - x/a), & x < a t,
+		\end{cases}
+		\label{eq:1.10}
+	\end{equation}
+	а для \(a<0\) на отрезке \(0 < x < X\):
+	\begin{equation}
+		U(x,t) =
+		\begin{cases}
+			U^0(X - |a|t), & X - x > |a|t,\\[3pt]
+			\mu(t - (X-x)/|a|), & x < |a|t,
+		\end{cases}
+		\label{eq:1.11}
+	\end{equation}
+	которые представляют собой волны, распространяющиеся вдоль оси~\(Ox\)
+	с постоянной скоростью~\(a\).
+	
+	\newpage
+	\section{\centering ЯВНЫЕ РАЗНОСТНЫЕ СХЕМЫ УРАВНЕНИЙ ПЕРЕНОСА}
+	
+	\subsection{Схема бегущего счета типа «уголок» при $a=const > 0$}
+	\subsubsection{ Описание разностной схемы против потока}
+	
+	Рассмотрим уравнение переноса:
+	\begin{equation}
+		\frac{\partial u}{\partial t} + a \frac{\partial u}{\partial x} = 0, 
+		\qquad a = \mathrm{const} > 0.
+		\label{eq:2.1}
+	\end{equation}
+	
+	Для численного решения этого уравнения используется 
+	явная разностная схема против потока
+	(схема бегущего счёта, или схема «уголок»).
+	
+	Пространственно-временная область дискретизируется равномерной сеткой:
+	\[
+	x_i = i \, h_x, 
+	\qquad 
+	t^j = j \, h_t,
+	\]
+	где \(h_x = X/N_x\) — шаг по пространству, \(h_t\) — шаг по времени.
+	
+	Производные по времени и пространству аппроксимируются конечными разностями:
+	\[
+	\left( \frac{\partial u}{\partial t} \right)
+	\approx \frac{u_i^{j+1} - u_i^j}{h_t}, 
+	\qquad
+	\left( \frac{\partial u}{\partial x} \right)
+	\approx \frac{u_i^j - u_{i-1}^j}{h_x}.
+	\]
+	
+	Подставляя эти выражения в исходное уравнение, получаем разностную схему:
+	\[
+	\frac{u_i^{j+1} - u_i^j}{h_t} 
+	+ a \, \frac{u_i^j - u_{i-1}^j}{h_x} = 0.
+	\]
+	
+	В явном виде она записывается как
+	\begin{equation}
+		u_i^{j+1} = (1 - \lambda) u_i^j + \lambda u_{i-1}^j,
+		\qquad 
+		\lambda = \frac{a h_t}{h_x}.
+		\label{eq:2.2}
+	\end{equation}
+	
+	Для левой границы задаётся граничное условие:
+	\[
+	u_0^{j+1} = \mu(t^{j+1}),
+	\]
+	а начальное условие имеет вид:
+	\[
+	u_i^0 = U^0(x_i).
+	\]
+	
+	Разложим точное решение \(u(x,t)\) в ряд Тейлора по времени:
+	\[
+	u_i^{j+1} = u_i^j + h_t \frac{\partial u}{\partial t}
+	+ \frac{h_t^2}{2} \frac{\partial^2 u}{\partial t^2} 
+	+ O(h_t^3).
+	\]
+	
+	Подставляя это выражение в разностную схему и сравнивая 
+	с исходным дифференциальным уравнением, 
+	получаем выражение для локальной погрешности аппроксимации:
+	\[
+	\psi = \frac{h_t}{2} \frac{\partial^2 u}{\partial t^2}
+	- \frac{a h_x}{2} \frac{\partial^2 u}{\partial x^2}
+	+ O(h_t^2 + h_x^2).
+	\]
+	
+	Таким образом, схема имеет 
+	первый порядок точности
+	как по пространству, так и по времени.
+	
+	Устойчивость схемы обеспечивается при выполнении условия 
+	Куранта-
+	–Фридрихса–Леви (CFL-критерия):
+	\begin{equation}
+		\lambda = \frac{a h_t}{h_x} \le 1.
+		\label{eq:2.3}
+	\end{equation}
+	
+	В дальнейших расчётах шаг по времени выбирается в соответствии 
+	с этим условием, что обеспечивает устойчивость и корректность 
+	численного решения:
+	\[
+	h_t = \frac{h_x}{|a|}.
+	\]
+	
+	
+	
+	Для количественной оценки точности численного метода 
+	вычисляется мгновенная погрешность в норме $L_2$ по пространственной сетке:
+	\begin{equation}
+		E(t_j) = 
+		\sqrt{
+			\frac{1}{N_x + 1}
+			\sum_{i=0}^{N_x} 
+			\bigl( U_i^j - U_{\text{точ}}(x_i, t_j) \bigr)^2
+		}.
+		\label{eq:2.4}
+	\end{equation}
+	
+	Эта величина характеризует среднеквадратичное отклонение численного решения 
+	от точного в фиксированный момент времени $t_j$. 
+	Погрешность $E(t_j)$ вычисляется для всех временных слоёв на интервале 
+	$[t_0, T]$, что позволяет отследить её изменение во времени.
+	
+	Для оценки общей точности метода на всём интервале моделирования 
+	используется интегральная норма погрешности по пространственно-временной сетке:
+	\begin{equation}
+		E_{\text{общ}} = 
+		\sqrt{
+			\frac{1}{N_t}
+			\sum_{n=1}^{N_t} 
+			\bigl( E(t_j) \bigr)^2
+		}.
+		\label{eq:2.5}
+	\end{equation}
+	
+	Такая форма учёта ошибки позволяет оценить отклонение численного решения 
+	от точного во всех узлах сетки как по пространству, так и по времени, 
+	и характеризует среднеквадратичное отклонение на всём интервале расчёта.
+	
+	\subsubsection{Сравнение точного и приближённого решений для схемы против потока}
+	Для расчётов использовались исходные данные, приведённые в таблице~1.
+	
+	На рисунках 1---4 представлены результаты расчётов, выполненные в среде~Python
+	по явной схеме~(\ref{eq:2.2}), и их сравнение с эталонными результатами,
+	полученными в тестовой программе на~Delphi. 
+	Рисунки слева соответствуют расчётам по программе на~Delphi,
+	а рисунки справа — результатам реализации на~Python.
+	Сравнение проводилось для различных моментов времени.
+	В расчётах использовалось \(N_x = 400\) узлов пространственной сетки,
+	а шаг по времени выбирался по критерию Куранта:
+	$ h_t = \frac{h_x}{|a|}$. Сплошными линиями показаны графики приближённого решения,
+	а точками — точного аналитического решения.
+	
+	
+	% === t = 1 ===
+	\begin{figure}[H]
+		\centering
+		\begin{subfigure}{0.46\textwidth}
+			\includegraphics[width=\linewidth]{images/scheme_apos_upwind_t1_delphi.png}
+			\caption{Решение, полученное в среде Delphi}
+		\end{subfigure}
+		\hfill
+		\begin{subfigure}{0.52\textwidth}
+			\includegraphics[width=\linewidth]{images/scheme_apos_upwind_t1_python.png}
+			\caption{Решение, реализованное в среде Python}
+		\end{subfigure}
+		\caption{Сравнение решений при $t = 1$}
+		\label{fig:t1_compare}
+	\end{figure}
+	
+	% === t = 5 ===
+	\begin{figure}[H]
+		\centering
+		\begin{subfigure}{0.46\textwidth}
+			\includegraphics[width=\linewidth]{images/scheme_apos_upwind_t5_delphi.png}
+			\caption{Решение, полученное в среде Delphi}
+		\end{subfigure}
+		\hfill
+		\begin{subfigure}{0.52\textwidth}
+			\includegraphics[width=\linewidth]{images/scheme_apos_upwind_t5_python.png}
+			\caption{Решение, реализованное в среде Python}
+		\end{subfigure}
+		\caption{Сравнение решений при $t = 5$}
+		\label{fig:t5_compare}
+	\end{figure}
+	
+	% === t = 10 ===
+	\begin{figure}[H]
+		\centering
+		\begin{subfigure}{0.46\textwidth}
+			\includegraphics[width=\linewidth]{images/scheme_apos_upwind_t10_delphi.png}
+			\caption{Решение, полученное в среде Delphi}
+		\end{subfigure}
+		\hfill
+		\begin{subfigure}{0.52\textwidth}
+			\includegraphics[width=\linewidth]{images/scheme_apos_upwind_t10_python.png}
+			\caption{Решение, реализованное в среде Python}
+		\end{subfigure}
+		\caption{Сравнение решений при $t = 10$}
+		\label{fig:t10_compare}
+	\end{figure}
+	
+	% === t = 15 ===
+	\begin{figure}[H]
+		\centering
+		\begin{subfigure}{0.46\textwidth}
+			\includegraphics[width=\linewidth]{images/scheme_apos_upwind_t15_delphi.png}
+			\caption{Решение, полученное в среде Delphi}
+		\end{subfigure}
+		\hfill
+		\begin{subfigure}{0.52\textwidth}
+			\includegraphics[width=\linewidth]{images/scheme_apos_upwind_t15_python.png}
+			\caption{Решение, реализованное в среде Python}
+		\end{subfigure}
+		\caption{Сравнение решений при $t = 15$}
+		\label{fig:t15_compare}
+	\end{figure}
+	
+	Таким образом применение схемы против потока для положительной скорости
+	обеспечивает высокую точность численного решения задачи переноса. При выполнении
+	условия Куранта $\lambda \leq 1$ схема является устойчивой и хорошо аппроксимирует точное
+	решение на всём временном интервале. Численные результаты, полученные в средах
+	Delphi и Python, совпадают и подтверждают корректность реализации алгоритма.
+	
+	\subsubsection{Описание разностной схемы по потоку}
+	
+	Рассмотрим уравнение переноса:
+	\begin{equation}
+		\frac{\partial u}{\partial t} + a \frac{\partial u}{\partial x} = 0, 
+		\qquad a = \mathrm{const} > 0.
+		\label{eq:2.6}
+	\end{equation}
+	
+	В отличие от схемы против потока, для которой аппроксимация производной
+	по пространству осуществлялась по значениям из предыдущих узлов, 
+	в схеме по потоку используется противоположный подход — 
+	значение в узле $i$ вычисляется с использованием значения в \emph{следующем} узле по направлению потока.  
+	
+	Пространственно-временная сетка определяется так же, как и в разделе~2.1.1:
+	\[
+	x_i = i \, h_x, 
+	\qquad 
+	t^j = j \, h_t,
+	\]
+	где \(h_x = X/N_x\) — шаг по пространству, \(h_t\) — шаг по времени.
+	
+	Производная по времени аппроксимируется, как и ранее:
+	\[
+	\left( \frac{\partial u}{\partial t} \right)
+	\approx \frac{u_i^{j+1} - u_i^j}{h_t}.
+	\]
+	
+	Производная по пространству теперь приближается по направлению потока:
+	\[
+	\left( \frac{\partial u}{\partial x} \right)
+	\approx \frac{u_{i+1}^j - u_i^j}{h_x}.
+	\]
+	
+	Подставляя эти выражения в уравнение переноса~(\ref{eq:2.6}), получаем разностную схему:
+	\[
+	\frac{u_i^{j+1} - u_i^j}{h_t} 
+	+ a \frac{u_{i+1}^j - u_i^j}{h_x} = 0.
+	\]
+	
+	В явном виде она записывается как
+	\begin{equation}
+		u_i^{j+1} = (1 + \lambda) u_i^j - \lambda u_{i+1}^j,
+		\qquad 
+		\lambda = \frac{a h_t}{h_x}.
+		\label{eq:2.7}
+	\end{equation}
+	
+	Для правой границы задаётся граничное условие:
+	\[
+	u_{N_x}^{j+1} = \mu(t^{j+1}),
+	\]
+	а начальное условие остаётся тем же:
+	\[
+	u_i^0 = U^0(x_i).
+	\]
+	
+	Аналогично предыдущему случаю, точность аппроксимации определяется разложением
+	точного решения в ряд Тейлора:
+	\[
+	\psi = 
+	\frac{h_t}{2} \frac{\partial^2 u}{\partial t^2}
+	+ \frac{a h_x}{2} \frac{\partial^2 u}{\partial x^2}
+	+ O(h_t^2 + h_x^2).
+	\]
+	Схема обладает первым порядком точности по пространству и времени.
+	
+	
+	Погрешности численного решения \(E(t_j)\) и интегральная норма \(E_{\text{общ}}\)
+	определяются так же, как в формулах~(\ref{eq:2.4}) и~(\ref{eq:2.5})
+	для схемы против потока.
+	
+	\subsubsection{Сравнение точного и приближённого решений для схемы по потоку}
+	
+	Для расчётов использовались исходные данные, приведённые в таблице~1.
+	Численные результаты получены в среде~Python по явной схеме~(\ref{eq:2.6})
+	при выполнении условия Куранта:
+	$
+	h_t = \frac{h_x}{|a|}.
+	$
+	На рисунках~5--8 приведены графики численного (синяя линия)
+	и точного (красная пунктирная линия) решений для различных моментов времени
+	\(t = 1,\, 5,\, 10,\, 15\).
+	Построенные зависимости иллюстрируют поведение решения при использовании
+	явной схемы по потоку для положительной скорости \(a > 0\).
+	
+	% === t = 1 ===
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.8\textwidth]{images/scheme_apos_t1_by_python.png}
+		\caption{Решение уравнения переноса при $t = 1$ (схема по потоку, Python)}
+		\label{fig:t1_downwind}
+	\end{figure}
+	
+	% === t = 5 ===
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.8\textwidth]{images/scheme_apos_t5_by_python.png}
+		\caption{Решение уравнения переноса при $t = 5$ (схема по потоку, Python)}
+		\label{fig:t5_downwind}
+	\end{figure}
+	
+	% === t = 10 ===
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.8\textwidth]{images/scheme_apos_t10_by_python.png}
+		\caption{Решение уравнения переноса при $t = 10$ (схема по потоку, Python)}
+		\label{fig:t10_downwind}
+	\end{figure}
+	
+	% === t = 15 ===
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.8\textwidth]{images/scheme_apos_t15_by_python.png}
+		\caption{Решение уравнения переноса при $t = 15$ (схема по потоку, Python)}
+		\label{fig:t15_downwind}
+	\end{figure}
+	
+	Из представленных графиков видно, что при использовании схемы по потоку
+	численное решение значительно отличается от точного:
+	возникают выраженные осцилляции и зоны неустойчивости.
+	Даже при выполнении условия Куранта
+	\(\lambda = a h_t / h_x \le 1\),
+	амплитуда решения растёт с течением времени, что свидетельствует
+	о неустойчивости схемы.
+	Таким образом, схема по потоку для \(a > 0\) является
+	неустойчивой и непригодной для практических расчётов задач переноса,
+	так как не обеспечивает сходимости к физически корректному решению.
+	
+	
+	\subsection{Схема бегущего счета типа «уголок» при $a=const < 0$}
+	
+	\subsubsection{Описание разностной схемы против потока}
+	
+	Рассмотрим уравнение переноса:
+	\begin{equation}
+		\frac{\partial u}{\partial t} + a \frac{\partial u}{\partial x} = 0, 
+		\qquad a = \mathrm{const} < 0.
+		\label{eq:2.6}
+	\end{equation}
+	
+	Для решения задачи при отрицательной скорости $a<0$ используется 
+	явная разностная схема по потоку (схема «уголок» для $a<0$).
+	
+	Пространственно-временная область дискретизируется равномерной сеткой:
+	\[
+	x_i = i \, h_x, 
+	\qquad 
+	t^j = j \, h_t,
+	\]
+	где \(h_x = X/N_x\) — шаг по пространству, \(h_t\) — шаг по времени.
+	
+	Производные аппроксимируются конечными разностями:
+	\[
+	\left( \frac{\partial u}{\partial t} \right)
+	\approx \frac{u_i^{j+1} - u_i^j}{h_t}, 
+	\qquad
+	\left( \frac{\partial u}{\partial x} \right)
+	\approx \frac{u_{i+1}^j - u_i^j}{h_x}.
+	\]
+	
+	Подставляя аппроксимации в исходное уравнение, получаем разностную схему:
+	\[
+	\frac{u_i^{j+1} - u_i^j}{h_t} 
+	+ a \, \frac{u_{i+1}^j - u_i^j}{h_x} = 0.
+	\]
+	
+	В явном виде схема записывается как:
+	\begin{equation}
+		u_i^{j+1} = (1 + \lambda) u_i^j - \lambda u_{i+1}^j,
+		\qquad 
+		\lambda = \frac{a h_t}{h_x}.
+		\label{eq:2.7}
+	\end{equation}
+	
+	Для правой границы задаётся граничное условие:
+	\[
+	u_{N_x}^{j+1} = \mu(t^{j+1}),
+	\]
+	а начальное условие имеет вид:
+	\[
+	u_i^0 = U^0(x_i).
+	\]
+	
+	Порядок аппроксимации схемы определяется аналогично случаю \(a>0\).  
+	После разложения точного решения в ряд Тейлора по времени получаем:
+	\[
+	\psi = \frac{h_t}{2} \frac{\partial^2 u}{\partial t^2}
+	+ \frac{a h_x}{2} \frac{\partial^2 u}{\partial x^2}
+	+ O(h_t^2 + h_x^2),
+	\]
+	что указывает на первый порядок точности схемы как по времени, так и по пространству.
+	
+	Условие устойчивости схемы совпадает с критерием Куранта–Фридрихса–Леви:
+	\begin{equation}
+		\lambda = \frac{a h_t}{h_x}, \qquad |\lambda| \le 1.
+		\label{eq:2.8}
+	\end{equation}
+	
+	В дальнейшем, как и в прошлые разы, шаг по времени выбирается в соответствии с этим условием:
+	\[
+	h_t = \frac{h_x}{|a|}.
+	\]
+	
+	\subsubsection{Сравнение точного и приближённого решений}
+	
+	Для расчётов использовались исходные данные из таблицы~1.  
+	На рисунках приведены результаты моделирования по явной схеме~(\ref{eq:2.7}),  
+	реализованной как в среде~Delphi, так и в~Python, для различных моментов времени.  
+	На графиках представлены численное решение (синие линии) и точное аналитическое решение (красные пунктирные линии).  
+	В расчётах использовалось \(N_x = 400\), а шаг по времени определялся из условия Куранта:
+	$
+	h_t = \frac{h_x}{|a|}.
+	$
+	
+	% === t = 1 ===
+	\begin{figure}[H]
+		\centering
+		\begin{subfigure}{0.46\textwidth}
+			\includegraphics[width=\linewidth]{images/scheme_aneg_upwind_t1_delphi.png}
+			\caption{Решение, полученное в среде Delphi}
+		\end{subfigure}
+		\hfill
+		\begin{subfigure}{0.52\textwidth}
+			\includegraphics[width=\linewidth]{images/scheme_aneg_upwind_t1_python.png}
+			\caption{Решение, реализованное в среде Python}
+		\end{subfigure}
+		\caption{Сравнение решений при $t = 1$ для $a < 0$}
+		\label{fig:aneg_t1_compare}
+	\end{figure}
+	
+	% === t = 5 ===
+	\begin{figure}[H]
+		\centering
+		\begin{subfigure}{0.46\textwidth}
+			\includegraphics[width=\linewidth]{images/scheme_aneg_upwind_t5_delphi.png}
+			\caption{Решение, полученное в среде Delphi}
+		\end{subfigure}
+		\hfill
+		\begin{subfigure}{0.52\textwidth}
+			\includegraphics[width=\linewidth]{images/scheme_aneg_upwind_t5_python.png}
+			\caption{Решение, реализованное в среде Python}
+		\end{subfigure}
+		\caption{Сравнение решений при $t = 5$ для $a < 0$}
+		\label{fig:aneg_t5_compare}
+	\end{figure}
+	
+	% === t = 10 ===
+	\begin{figure}[H]
+		\centering
+		\begin{subfigure}{0.46\textwidth}
+			\includegraphics[width=\linewidth]{images/scheme_aneg_upwind_t10_delphi.png}
+			\caption{Решение, полученное в среде Delphi}
+		\end{subfigure}
+		\hfill
+		\begin{subfigure}{0.52\textwidth}
+			\includegraphics[width=\linewidth]{images/scheme_aneg_upwind_t10_python.png}
+			\caption{Решение, реализованное в среде Python}
+		\end{subfigure}
+		\caption{Сравнение решений при $t = 10$ для $a < 0$}
+		\label{fig:aneg_t10_compare}
+	\end{figure}
+	
+	% === t = 15 ===
+	\begin{figure}[H]
+		\centering
+		\begin{subfigure}{0.46\textwidth}
+			\includegraphics[width=\linewidth]{images/scheme_aneg_upwind_t15_delphi.png}
+			\caption{Решение, полученное в среде Delphi}
+		\end{subfigure}
+		\hfill
+		\begin{subfigure}{0.52\textwidth}
+			\includegraphics[width=\linewidth]{images/scheme_aneg_upwind_t15_python.png}
+			\caption{Решение, реализованное в среде Python}
+		\end{subfigure}
+		\caption{Сравнение решений при $t = 15$ для $a < 0$}
+		\label{fig:aneg_t15_compare}
+	\end{figure}
+	
+	
+	
+	При отрицательной скорости переноса \(a < 0\) схема по потоку (явная схема «уголок») демонстрирует неустойчивое поведение:  
+	численное решение искажается, появляются колебания, которые с течением времени нарастают.  
+	Даже при выполнении критерия Куранта \(|\lambda| \le 1\) численное решение расходится,  
+	что подтверждается совпадением результатов, полученных в Delphi и Python.  
+	Таким образом, для отрицательных скоростей следует использовать схему против потока,  
+	которая обеспечивает устойчивость и физически корректное поведение решения.
+	
+	
+	
+	\subsection{Схема бегущего счёта типа «уголок» для знакопеременной скорости}
+	
+	\subsubsection{Построение разностной схемы против потока}
+	
+	Для моделирования переноса со знакопеременной скоростью \( a(x, t) \)
+	используется комбинированная разностная схема типа «уголок».
+	Она основана на разложении скорости на положительную и отрицательную составляющие:
+	\[
+	a_i^{+} = \frac{1}{2}(a_i + |a_i|), \qquad
+	a_i^{-} = \frac{1}{2}(a_i - |a_i|).
+	\]
+	Тогда уравнение переноса можно записать в виде:
+	\[
+	\frac{\partial u}{\partial t} + 
+	a_i^{+} \frac{\partial u}{\partial x} +
+	a_i^{-} \frac{\partial u}{\partial x} = 0.
+	\]
+	
+	Такая форма записи позволяет схеме автоматически переходить к корректной аппроксимации в зависимости от знака скорости:
+	\begin{itemize}
+		\item при \( a > 0 \): \( a_i^{+} = a_i, \; a_i^{-} = 0 \) — используется аппроксимация по левой разности;
+		\item при \( a < 0 \): \( a_i^{+} = 0, \; a_i^{-} = a_i \) — используется аппроксимация по правой разности;
+		\item при \( a = 0 \): обе части обращаются в ноль, и функция остаётся неизменной.
+	\end{itemize}
+	
+	Разностная аппроксимация производных против потока имеет вид:
+	\[
+	\frac{u_i^{j+1} - u_i^j}{h_t}
+	+ a_i^{+} \frac{u_i^j - u_{i-1}^j}{h_x}
+	+ a_i^{-} \frac{u_{i+1}^j - u_i^j}{h_x} = 0,
+	\]
+	откуда получается расчётная формула:
+	\begin{equation}
+		u_i^{j+1} = 
+		u_i^j -
+		\frac{h_t}{h_x}
+		\left[
+		a_i^{+}(u_i^j - u_{i-1}^j)
+		+ a_i^{-}(u_{i+1}^j - u_i^j)
+		\right].
+		\label{eq:sign-changing-scheme}
+	\end{equation}
+	
+	Шаг по времени \( h_t \) выбирается на каждом временном слое в зависимости от максимального по модулю значения скорости.
+	Так как \( a(x, t) \) может менять знак, используется максимальное значение \( |a| \), обеспечивающее выполнение условия устойчивости:
+	\[
+	h_t = \frac{h_x}{\max |a(x_i, t_j)|}.
+	\]
+	Если во всём пространственном интервале \( a(x, t) = 0 \), шаг по времени сохраняет предыдущее значение.
+	
+	Локальное значение параметра Куранта вычисляется как
+	\[
+	\lambda_i^j = \frac{a(x_i, t_j) h_t}{h_x}, \qquad
+	|\lambda_i^j| \le 1.
+	\]
+	
+	Погрешность аппроксимации схемы имеет порядок \( O(h_t + h_x) \),
+	что соответствует первому порядку точности по времени и пространству.
+	
+	\subsubsection{Сравнение приближённых решений против потока}
+	
+	Для тестирования схемы была выбрана задача со знакопеременной скоростью:
+	\[
+	a(x, t) = \sin\!\left(\frac{t}{4.5} - \frac{x}{2}\right),
+	\]
+	которая периодически меняет знак в пространственно-временной области.
+	Для расчётов использовались параметры из таблицы 1
+	
+	
+	
+	На рисунках 13--16 представлены результаты вычислений при \( t = 1, 5, 10, 15 \)
+	в средах Delphi и Python.
+	
+
+	% === t = 1 ===
+	\begin{figure}[H]
+		\centering
+		\begin{subfigure}{0.46\textwidth}
+			\includegraphics[width=\linewidth]{images/scheme_var_a_t1_delphi.png}
+			\caption{Delphi}
+		\end{subfigure}
+		\hfill
+		\begin{subfigure}{0.52\textwidth}
+			\includegraphics[width=\linewidth]{images/scheme_var_a_t1_python.png}
+			\caption{Python}
+		\end{subfigure}
+		\caption{Решение задачи при $t = 1$ для знакопеременной скорости}
+		\label{fig:t1_vara}
+	\end{figure}
+	
+	% === t = 5 ===
+	\begin{figure}[H]
+		\centering
+		\begin{subfigure}{0.46\textwidth}
+			\includegraphics[width=\linewidth]{images/scheme_var_a_t5_delphi.png}
+			\caption{Delphi}
+		\end{subfigure}
+		\hfill
+		\begin{subfigure}{0.52\textwidth}
+			\includegraphics[width=\linewidth]{images/scheme_var_a_t5_python.png}
+			\caption{Python}
+		\end{subfigure}
+		\caption{Решение задачи при $t = 5$ для знакопеременной скорости}
+		\label{fig:t5_vara}
+	\end{figure}
+	
+	% === t = 10 ===
+	\begin{figure}[H]
+		\centering
+		\begin{subfigure}{0.46\textwidth}
+			\includegraphics[width=\linewidth]{images/scheme_var_a_t10_delphi.png}
+			\caption{Delphi}
+		\end{subfigure}
+		\hfill
+		\begin{subfigure}{0.52\textwidth}
+			\includegraphics[width=\linewidth]{images/scheme_var_a_t10_python.png}
+			\caption{Python}
+		\end{subfigure}
+		\caption{Решение задачи при $t = 10$ для знакопеременной скорости}
+		\label{fig:t10_vara}
+	\end{figure}
+	
+	% === t = 15 ===
+	\begin{figure}[H]
+		\centering
+		\begin{subfigure}{0.46\textwidth}
+			\includegraphics[width=\linewidth]{images/scheme_var_a_t15_delphi.png}
+			\caption{Delphi}
+		\end{subfigure}
+		\hfill
+		\begin{subfigure}{0.52\textwidth}
+			\includegraphics[width=\linewidth]{images/scheme_var_a_t15_python.png}
+			\caption{Python}
+		\end{subfigure}
+		\caption{Решение задачи при $t = 15$ для знакопеременной скорости}
+		\label{fig:t15_vara}
+	\end{figure}
+	
+	Комбинированная схема типа «уголок» корректно описывает процесс переноса при знакопеременной скорости.
+	Решение остаётся устойчивым и не проявляет осцилляций даже при смене направления скорости во времени и пространстве. 
+	
+	
+	\newpage
+	\section{\centering ИССЛЕДОВАНИЕ СХОДИМОСТИ И УСТОЙЧИВОСТИ РАЗНОСТНЫХ СХЕМ}
+	
+	В разделах 3.1-3.3 данной главы исследуется влияние параметра численной схемы \( b \),
+	определяющего соотношение между шагами по времени и пространству, на поведение численного решения уравнения переноса.  
+	Параметр \( b \) связан с шагом по времени соотношением
+	\[
+	h_t = b \frac{h_x}{|a|},
+	\]
+	и определяет, насколько близко шаг по времени подходит к предельно устойчивому значению:
+	\begin{itemize}
+		\item при меньших значениях \( b \) расчёт выполняется более устойчиво, но медленнее;
+		\item при больших значениях \( b \) волна распространяется быстрее, однако при \( b > 1 \) возможна потеря устойчивости.
+	\end{itemize}
+	
+	Исследование проводится по следующему алгоритму:
+	\begin{enumerate}
+		\item Задать исходные параметры задачи: область расчёта, граничные и начальные условия.
+		\item Зафиксировать момент времени \( t = T \), для которого проводится анализ численного решения.
+		\item Выполнить серию расчётов при различных значениях параметра \( b \) 
+		(например, \( b = 0.1, 0.5, 0.9, 1.0, 1.1 \)).
+		\item Построить графики численного решения \( U(x, T) \) для различных \( b \)
+		на одном рисунке, чтобы визуально оценить влияние параметра на форму и амплитуду волны.
+	\end{enumerate}
+	
+	\subsection{Явная схема при $a=const>0$}
+	
+	На рисунке~\ref{fig:a_pos_b_leq_1} показаны решения уравнения переноса при постоянной положительной скорости \( a > 0 \) и различных значениях параметра \( b \le 1 \).  
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.9\linewidth]{images/a_pos_b_leq_1.png}
+		\caption{Влияние параметра \( b \le 1 \) на численное решение при \( a > 0 \)}
+		\label{fig:a_pos_b_leq_1}
+	\end{figure}
+	Из рисунка видно, что при уменьшении параметра \( b \) решение становится более сглаженным и отстаёт от точного решения.  
+	При этом устойчивость схемы сохраняется.  
+	При \( b = 1 \) наблюдается наилучшее совпадение численного и точного решений: схема передаёт форму волны без искажений.
+	
+	На рисунке~\ref{fig:a_pos_b_g_1} представлено решение при \( b > 1 \).  
+	В этом случае нарушается условие устойчивости Куранта–Фридрихса–Леви, и численное решение становится неустойчивым.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.9\linewidth]{images/a_pos_b_g_1.png}
+		\caption{Нарушение устойчивости при \( b > 1 \) для \( a > 0 \)}
+		\label{fig:a_pos_b_g_1}
+	\end{figure}
+	
+	
+	\subsection{Явная схема при $a=const>0$}
+	
+	На рисунке~\ref{fig:a_neg_b_leq_1} показаны результаты при отрицательной скорости переноса \( a < 0 \).
+	Графики аналогичны случаю \( a > 0 \).
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.9\linewidth]{images/a_neg_b_leq_1.png}
+		\caption{Влияние параметра \( b \le 1 \) на численное решение при \( a < 0 \)}
+		\label{fig:a_neg_b_leq_1}
+	\end{figure}
+	
+	При \( b \le 1 \) решение остаётся устойчивым, с теми же свойствами аппроксимации, что и для \( a > 0 \):  
+	уменьшение \( b \) вызывает сглаживание, а при \( b = 1 \) решение совпадает с точным.
+	
+	Если \( b > 1 \), то, как видно из рисунка~\ref{fig:a_neg_b_g_1}, схема становится неустойчивой.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.9\linewidth]{images/a_neg_b_g_1.png}
+		\caption{Нарушение устойчивости при \( b > 1 \) для \( a < 0 \)}
+		\label{fig:a_neg_b_g_1}
+	\end{figure}
+	
+	Следовательно, поведение численного решения при \( a < 0 \) полностью аналогично случаю \( a > 0 \):  
+	устойчивость обеспечивается при \( b \le 1 \), а при \( b > 1 \) наблюдается расходимость схемы.
+	
+	\subsection{Явная схема для знакопеременной скорости}
+	
+	В этом разделе рассматривается влияние параметра \( b \) на численное решение при
+	знакопеременной скорости переноса 
+	\[
+	a = a(x, t) = \sin\!\left(\frac{t}{4.5} - \frac{x}{2}\right).
+	\]
+	Так как аналитического (точного) решения для данного случая не существует,
+	в качестве эталонного принимается численное решение при \( b = 1 \),
+	соответствующее предельно устойчивому режиму.
+	
+	На рисунке~\ref{fig:a_var_b_leq_1} показаны результаты численного эксперимента при \( b \le 1 \).
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.9\linewidth]{images/a_var_b_leq_1.png}
+		\caption{Влияние параметра \( b \le 1 \) на численное решение при знакопеременной скорости \( a = a(x,t) \)}
+		\label{fig:a_var_b_leq_1}
+	\end{figure}
+	
+	Из рисунка видно, что при уменьшении параметра \( b \) численное решение остаётся устойчивым,
+	но становится более сглаженным, а амплитуда волны уменьшается.
+	Решение при \( b = 1 \), показанное пунктирной линией, используется как эталонное и демонстрирует наилучшее сохранение формы волны.
+	
+	При превышении критического значения \( b > 1 \) нарушается условие устойчивости,
+	и решение становится неустойчивым, что видно на рисунке~\ref{fig:a_var_b_g_1}.
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.9\linewidth]{images/a_var_b_g_1.png}
+		\caption{Нарушение устойчивости при \( b > 1 \) для знакопеременной скорости \( a = a(x,t) \)}
+		\label{fig:a_var_b_g_1}
+	\end{figure}
+	
+	Таким образом, для знакопеременной скорости переноса, как и в случае постоянных скоростей,
+	устойчивость численного решения обеспечивается при \( b \le 1 \).
+	При \( b > 1 \) наблюдается расходимость и разрушение решения,
+	что подтверждает условную устойчивость явной схемы против потока.
+	
+	
+	\subsection{Исследование устойчивости при малых возмущениях начальных данных}
+	
+	В этом разделе исследуется устойчивость схемы при малых изменениях начального условия.  
+	Рассматривается постоянная скорость переноса \(a = 1\) и стандартные параметры расчёта (см. таблицу~1).  
+	
+	Начальное условие возмущается добавлением малой волны:
+	\[
+	\tilde{U_0}(x) = U_0(x) + \delta, \quad \delta = A \sin(\omega x),
+	\]
+	где \(\omega = 0.1\) — фиксированное значение, а амплитуда \(A\) принимает значения \(A = 0, 0.025, 0.05, 0.075, 0.1\).
+	
+	Для каждого значения \(A\) вычисляются $U(x,t)$ и $\tilde{U}(x,t)$
+	
+	Для количественной оценки влияния возмущения используются нормы разности:
+	\[
+	\varepsilon_{1} = \Bigl\lVert \frac{1}{N_x+1}\bigl(\tilde{U}(x,t) - U(x,t)\bigr) \Bigr\rVert_2, \qquad
+	\varepsilon_{2} = \lVert \tilde{U}(x,t) - U(x,t) \rVert_\infty.
+	\]
+	
+	Результаты расчётов удобно представить в виде таблицы и графика зависимости \(\varepsilon_{1}, \varepsilon_{2}\) от амплитуды возмущения \(A\). Это позволяет наглядно оценить чувствительность схемы к изменениям начальных данных.  
+	\begin{table}[H]
+		\centering
+		\begin{tabular}{|c|c|c|c|}
+			\hline
+			$A$ & $\varepsilon_{1}$ & $\varepsilon_{2}$ \\
+			\hline
+			$0$ & $0$ & $0$ \\
+			\hline
+			$0.025$  & $1.19 \cdot 10 ^{-2}$ &  $2.44 \cdot 10 ^{-2}$ \\
+			\hline
+			$0.05$  & $2.38 \cdot 10 ^{-2}$ & $4.88 \cdot 10 ^{-2}$ \\
+			\hline
+			$0.075$  & $3.57 \cdot 10 ^{-2}$ & $7.31 \cdot 10 ^{-2}$ \\
+			\hline
+			$0.1$  & $4.76 \cdot 10 ^{-2}$ & $9.75 \cdot 10 ^{-2}$ \\
+			\hline
+		\end{tabular}
+		\caption{Зависимость ошибок от амплитуды возмущения при \(t=T\)}
+		\label{tab:perturb}
+	\end{table}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.64\linewidth]{images/errors_vs_A.png}
+		\caption{Зависимость ошибок от амплитуды возмущения при \(t=T\)я}
+		\label{fig:errors_vs_A}
+	\end{figure}
+	
+	Из таблицы~\ref{tab:perturb} и рисунка~\ref{fig:errors_vs_A} видно, что с увеличением амплитуды возмущения \(A\)
+	ошибки \(\varepsilon_1\) и \(\varepsilon_2\) возрастают почти линейно.  
+	Это указывает на линейную зависимость ошибки от величины начального возмущения и подтверждает
+	устойчивость численной схемы по начальным данным: малые изменения начального условия вызывают
+	пропорционально малые изменения решения.  
+	При этом ошибка в норме $\lVert\cdot\rVert_\infty$ растёт быстрее, что отражает большую чувствительность
+	максимальных значений решения к возмущениям.
+	
+	\newpage
+	\section*{\centering СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ}
+	\addcontentsline{toc}{section}{СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ}
+	
+	\begin{enumerate}
+		\item Самарский А.А. Теория разностных схем. — М.: Наука, 2004. — 415 с.
+		\item Бахвалов Е.А., Жидков Н.П., Кобельков Г.Н. Численные методы: Учебное пособие. — М.: Наука, 1987. — 600 с.
+		\item Калиткин М.И. Численные методы. — М.: Наука, 2005. — 412 с.
+	\end{enumerate}
+	
+	
+	
+	
+	
+	
+	
+	
+\end{document}
