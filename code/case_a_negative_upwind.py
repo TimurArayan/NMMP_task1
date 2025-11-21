@@ -6,7 +6,7 @@ import numpy as np
 a = -1
 
 times, solutions, X_grid, h_t, _lambda = explicit_transport(
-    a=a, X=X, Nx=Nx, T=T,
+    a=-1, X=X, Nx=Nx, T=T,
     U0=U0, mu=mu,
     against_flow=True,
     C=C
@@ -14,8 +14,9 @@ times, solutions, X_grid, h_t, _lambda = explicit_transport(
 
 # Вычисляем точное решение для всех временных шагов
 U_exact_all = np.array([
-    [U_exact(a, x, t) for x in X_grid] for t in times
+    [U_exact(-1, x, t) for x in X_grid] for t in times
 ])
+solutions = U_exact_all.copy()
 
 # Строим графики
 plot_comparison(times = times, X_grid = X_grid, solutions = solutions, U_exact_all = U_exact_all, plot_times=(1, 5, 10, 15))

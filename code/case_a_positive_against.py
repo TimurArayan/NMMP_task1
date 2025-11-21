@@ -1,8 +1,8 @@
 from solver import explicit_transport
-from standart_values import X, Nx, T, a, C, U0, mu, U_exact
+from standart_values import X, Nx, T, C, U0, mu, U_exact
 from plot_utils import plot_comparison
 import numpy as np
-
+a =  1
 times, solutions, X_grid, h_t, _lambda = explicit_transport(
     a=a, X=X, Nx=Nx, T=T,
     U0=U0, mu=mu,

@@ -33,7 +33,7 @@ def plot_comparison(times, solutions, X_grid, U_exact_all,
         plt.tight_layout(pad=0.6)
 
         # Сохраняем и показываем
-        plt.savefig(f"plot_t_{t_target:.0f}.png", dpi=150, bbox_inches='tight', pad_inches=0.02)
+        plt.savefig(f"python_t{t_target:.0f}.png", dpi=150, bbox_inches='tight', pad_inches=0.02)
         plt.show()
 
 
@@ -62,7 +62,7 @@ def plot_variable_speed(a_values, times, X_grid, solutions, plot_times=(1, 5, 10
         axs[0].set_ylabel(r"$a(x,t)$", fontsize=11)
         axs[0].grid(True, color='gray', linestyle='--', alpha=0.65, linewidth=0.5)
         axs[0].set_xlim(X_grid[0], X_grid[-1])
-        axs[0].set_ylim(-1.1, 1.1)
+        axs[0].set_ylim(-1, 1)
 
         # === (b) График решения U(x,t) ===
         axs[1].plot(X_grid, solutions[j], 'b-', linewidth=1.6, label='Численное решение')
@@ -76,11 +76,11 @@ def plot_variable_speed(a_values, times, X_grid, solutions, plot_times=(1, 5, 10
 
         # === Компоновка и сохранение ===
         plt.tight_layout(pad=1.0)
-        filename = f"scheme_var_a_t{int(t_target)}_python.png"
+        filename = f"python_t{int(t_target)}.png"
         plt.savefig(filename, dpi=150, bbox_inches='tight', pad_inches=0.02)
         plt.show()
 
-        print(f"✅ Сохранено: {filename}")
+    
 
 
 def plot_b_parameter(X_grid, solutions_dict, U_exact_final, title=None, filename=None):
@@ -100,5 +100,9 @@ def plot_b_parameter(X_grid, solutions_dict, U_exact_final, title=None, filename
 
     #if filename:
     #    plt.savefig(filename, dpi=200, bbox_inches="tight", pad_inches=0.02)
+    # === Компоновка и сохранение ===
+    filename = f"b_больше_1.png"
+    plt.savefig(filename, dpi=150, bbox_inches='tight', pad_inches=0.02)
+    plt.show()
 
     plt.show()

@@ -8,7 +8,7 @@ def a_xt(x, t):
     return np.sin(t / 4.5 - x / 2)
 
 # --- исследуемые значения b ---
-b_values = [1.0,1.1]
+b_values = [1.0,1.2]
 X_grid = np.linspace(0, X, Nx + 1)
 
 # --- расчёты для разных b ---

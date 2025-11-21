@@ -3,15 +3,15 @@ import numpy as np
 X = 10
 Nx = 400
 T = 15
-a = -1
+
 C = 1.0
 
 
 def U0(x):
-    return 0.0
+    return (x/X)**2 * np.abs(np.cos(x-1))
 
 def mu(t):
-    return np.exp(-t / 20) * np.abs(np.sin(t))
+    return (1 - np.exp(-t/10)) * np.abs(np.cos(t)) 
 
 # Точное решение
 def U_exact(a, x, t):

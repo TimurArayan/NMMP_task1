@@ -4,8 +4,8 @@ from standart_values import X, Nx, T, U0, mu, U_exact
 from plot_utils import plot_b_parameter
 
 # === Исходные данные ===
-a = 1.0                 # постоянная скорость
-b_values = [1.0, 0.9, 0.1]   # исследуемые значения b
+a = -1          # постоянная скорость
+b_values = [1.0, 0.9, 0.5, 0.1]   # исследуемые значения b
 X_grid = np.linspace(0, X, Nx + 1)
 
 # === Точное решение при t = T ===

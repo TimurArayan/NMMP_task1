@@ -25,8 +25,8 @@ def explicit_transport(a, X, Nx, T, U0, mu, against_flow=True, C=1.0):
                     U_new[i] = (1 - _lambda) * U[i] + _lambda * U[i - 1]
             else: 
                 U_new[-1] = mu(t_new)
-                for i in range(Nx - 1, -1, -1):
-                    U_new[i] = (1 + _lambda) * U[i] - _lambda * U[i + 1]
+                for i in range(0, Nx):
+                    U_new[i] = U[i] - _lambda * (U[i + 1] - U[i])
 
         else:  
             if a > 0:

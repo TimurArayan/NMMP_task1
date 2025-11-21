@@ -4,7 +4,7 @@ from standart_values import X, Nx, T, U0, mu, U_exact
 from plot_utils import plot_b_parameter
 
 # === Исходные данные ===
-a = 1.0                 # постоянная скорость
+a = -1                # постоянная скорость
 b_values = [1.1]   # исследуемые значения b
 X_grid = np.linspace(0, X, Nx + 1)
 
